@@ -63,9 +63,10 @@ namespace C50_GSatTue_OOP02
 
         public override void PrintShipment()
         {
-            base.PrintShipment();
-            Console.WriteLine($"Distination Country: {destinationCountry}"
-                + $"Custom Fee: {customsFee}");
+            PrintBasicShipmentDetails();
+            Console.WriteLine($"Shipment Type: International" +
+                $"\nDestination Country: {DestinationCountry}" +
+                $"\nCustoms Fee: {CustomsFee}");
         }
         #endregion
         #region PART02,Q09

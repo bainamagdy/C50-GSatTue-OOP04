@@ -8,7 +8,7 @@ using System.Text;
 
 namespace C50_GSatTue_OOP02
 {
-    internal class ExpressShipment:Shipment
+    internal class ExpressShipment : Shipment
     {
         //2 Constructor Chaining
        // Every derived class calls the base Shipment constructor with base(...) instead of repeating its initialization code.
@@ -43,19 +43,21 @@ namespace C50_GSatTue_OOP02
         {
             get
             {
-               decimal value = DeliveryFee + (Weight * 5) +ExtraFee;
+                decimal value = DeliveryFee + (Weight * 5) + ExtraFee;
                 return value;
 
             }
         }
+
+
         #region Q04
         //4 Override PrintShipment()
         //Every derived class overrides PrintShipment(). Base fields are inherited; each row below is additional to the base set.
 
         public override void PrintShipment()
         {
-            base.PrintShipment();
-            Console.WriteLine($"Extra Fee: {extraFee}");
+            PrintBasicShipmentDetails();
+            Console.WriteLine($"Shipment Type: Express\nExtra Fee: {ExtraFee}");
         }
         #endregion
     }

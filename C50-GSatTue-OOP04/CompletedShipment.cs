@@ -19,9 +19,11 @@ namespace C50_GSatTue_OOP03
 
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            PrintBasicShipmentDetails();
             Console.WriteLine("Shipment Status: Completed");
         }
+
+        public override decimal EstimatedCost => DeliveryFee + (Weight * 5);
     }
     #endregion
 }

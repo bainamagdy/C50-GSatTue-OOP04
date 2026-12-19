@@ -14,9 +14,18 @@ namespace C50_GSatTue_OOP02
 
         }
 
+        public override decimal EstimatedCost { 
+            get
+
+            {
+                decimal value = DeliveryFee + (Weight * 5);
+                return value;
+            }
+        }
+
         public override void PrintShipment()
         {
-            base.PrintShipment();
+            PrintBasicShipmentDetails();
             Console.WriteLine("Shipment Type: Standard");
         }
     }

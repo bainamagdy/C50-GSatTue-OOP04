@@ -166,8 +166,19 @@ namespace C50_GSatTue_OOP01
 
 
         #region OOP04 ,PART02 , Q02 
-        public  abstract decimal EstimatedCost { get; set; }
+        public  abstract decimal EstimatedCost { get;  }
         public abstract void PrintShipment();
+
+        protected void PrintBasicShipmentDetails()
+        {
+            Console.WriteLine($"Shipment Data" +
+                $"\nTracking Code: {TrackingCode}" +
+                $"\nDescription: {Description}" +
+                $"\nWeight: {Weight}" +
+                $"\nDelivery Fee: {DeliveryFee}" +
+                $"\nDestination: {Destination.GetFullAddress()}" +
+                $"\nEstimated Cost: {EstimatedCost}");
+        }
         
         #endregion
 
