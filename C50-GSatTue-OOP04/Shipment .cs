@@ -5,7 +5,7 @@ using System.Text;
 
 namespace C50_GSatTue_OOP01
 { 
-    public class Shipment
+    public abstract class Shipment
     {
         #region Q02.1
         /*
@@ -101,14 +101,14 @@ namespace C50_GSatTue_OOP01
                 if (value > 0) deliveryFee = value;
             }
         }
-        public virtual decimal EstimatedCost
-        {
-            get
-            {
-                decimal value =  deliveryFee + (weight * 5);
-                return value;
-            }
-        }
+        //public virtual decimal EstimatedCost
+        //{
+        //    get
+        //    {
+        //        decimal value =  deliveryFee + (weight * 5);
+        //        return value;
+        //    }
+        //}
         #endregion
 
         #region Q02.2
@@ -154,14 +154,21 @@ namespace C50_GSatTue_OOP01
             if (newFee > 0) DeliveryFee = newFee;
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine($"shipment data is TrackingCode: {TrackingCode}" +
-                $"\nDescription: {Description} " +
-                $"\nWeight: {Weight}, DeliveryFee: {DeliveryFee}" +
-                $"\nDestination: {Destination.GetFullAddress()}" +
-                $"\nEstimatedCost: {EstimatedCost} ");
-        }
+        //public virtual void PrintShipment()
+        //{
+        //    Console.WriteLine($"shipment data is TrackingCode: {TrackingCode}" +
+        //        $"\nDescription: {Description} " +
+        //        $"\nWeight: {Weight}, DeliveryFee: {DeliveryFee}" +
+        //        $"\nDestination: {Destination.GetFullAddress()}" +
+        //        $"\nEstimatedCost: {EstimatedCost} ");
+        //}
+        #endregion
+
+
+        #region OOP04 ,PART02 , Q02 
+        public  abstract decimal EstimatedCost { get; set; }
+        public abstract void PrintShipment();
+        
         #endregion
 
 
