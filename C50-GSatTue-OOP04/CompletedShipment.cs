@@ -1,0 +1,27 @@
+﻿using C50_GSatTue_OOP01;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace C50_GSatTue_OOP03
+{
+    #region PART02,Q08
+    //    8 Sealed Class
+    //Create CompletedShipment, inheriting from Shipment, and mark the class sealed.
+
+    public sealed class CompletedShipment : Shipment
+    {
+        public CompletedShipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
+            string city, string street, int buildingNumber)
+            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber)
+        {
+        }
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine("Shipment Status: Completed");
+        }
+    }
+    #endregion
+}
