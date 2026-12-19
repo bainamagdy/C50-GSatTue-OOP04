@@ -1,4 +1,5 @@
 ﻿using C50_GSatTue_OOP03;
+using C50_GSatTue_OOP04;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
@@ -107,10 +108,31 @@ namespace C50_GSatTue_OOP01
         {
             for (int i = 0; i < counter; i++)
             {
-                Console.WriteLine($"Shipment number{i + 1}is");
                 shipments[i].PrintShipment();
+
+                if (i < counter - 1)
+                    Console.WriteLine("------------------------------------------");
             }
         }
+
+        #region PART02,Q07
+        public void PrintTrackingStatuses(ITrackable[] shipments)
+        {
+            foreach(ITrackable shipment in shipments)
+            {
+                Console.WriteLine(shipment.GetTrackingStatus());
+            }
+        }
+
+        public void PrintTrackingStatuses(IInsurable[] shipments)
+        {
+            foreach (IInsurable shipment in shipments)
+            {
+                string shipmentType = shipment.GetType().Name.Replace("Shipment", string.Empty);
+                Console.WriteLine($"{shipmentType} Shipment Insurance : {shipment.CalculateInsurance():F2} EGP");
+            }
+        }
+        #endregion
 
 
 
