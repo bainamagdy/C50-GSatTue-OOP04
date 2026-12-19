@@ -89,7 +89,6 @@ DeliveryHelper.PrintShipmentDetails(shipment2);
 DeliveryHelper.PrintShipmentDetails(shipment3);
 
 
-
 Console.WriteLine("\n==========================================");
 Console.WriteLine("Updating Weight...");
 
