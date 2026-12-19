@@ -13,8 +13,8 @@ namespace C50_GSatTue_OOP03
     public sealed class CompletedShipment : Shipment, ITrackable
     {
         public CompletedShipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
-            string city, string street, int buildingNumber)
-            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber)
+            string city, string street, int buildingNumber, Status status)
+            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber, status)
         {
         }
 
@@ -28,7 +28,9 @@ namespace C50_GSatTue_OOP03
 
         public string GetTrackingStatus()
         {
-            return $"Shipment {TrackingCode} has been {GetStatusText(Status.Delivered)}.";
+            return TrackingStatus == Status.Delivered
+                ? $"Shipment {TrackingCode} has been {GetStatusText(TrackingStatus)}."
+                : $"Shipment {TrackingCode} is {GetStatusText(TrackingStatus)}.";
         }
     }
     #endregion

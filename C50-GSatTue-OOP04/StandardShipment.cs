@@ -9,8 +9,8 @@ namespace C50_GSatTue_OOP02
     internal class StandardShipment : Shipment, ITrackable, IInsurable
     {
         public StandardShipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
-            string city, string street, int buildingNumber)
-            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber)
+            string city, string street, int buildingNumber, Status status)
+            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber, status)
         {
 
         }
@@ -26,13 +26,17 @@ namespace C50_GSatTue_OOP02
 
         public override void PrintShipment()
         {
-            PrintBasicShipmentDetails();
-            Console.WriteLine("Shipment Type: Standard");
+            Console.WriteLine("Standard Shipment");
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Description : {Description}");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
 
         public string GetTrackingStatus()
         {
-            return $"Shipment {TrackingCode} is {GetStatusText(Status.Ready)}.";
+            return TrackingStatus == Status.Delivered
+                ? $"Shipment {TrackingCode} has been {GetStatusText(TrackingStatus)}."
+                : $"Shipment {TrackingCode} is {GetStatusText(TrackingStatus)}.";
         }
 
         public decimal CalculateInsurance()

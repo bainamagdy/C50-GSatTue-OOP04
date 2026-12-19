@@ -15,8 +15,8 @@ namespace C50_GSatTue_OOP02
        // Every derived class calls the base Shipment constructor with base(...) instead of repeating its initialization code.
 
         public ExpressShipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
-            string city, string street, int buildingNumber, decimal extraFee)
-            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber)
+            string city, string street, int buildingNumber, decimal extraFee, Status status)
+            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber, status)
         {
             ExtraFee = extraFee;
 
@@ -57,8 +57,10 @@ namespace C50_GSatTue_OOP02
 
         public override void PrintShipment()
         {
-            PrintBasicShipmentDetails();
-            Console.WriteLine($"Shipment Type: Express\nExtra Fee: {ExtraFee}");
+            Console.WriteLine("Express Shipment");
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Extra Fee : {ExtraFee} EGP");
+            Console.WriteLine($"Estimated Cost: {EstimatedCost} EGP");
         }
 
         public decimal CalculateInsurance()
@@ -68,7 +70,9 @@ namespace C50_GSatTue_OOP02
 
         public string GetTrackingStatus()
         {
-            return $"Shipment {TrackingCode} is {GetStatusText(Status.OutForDelivery)}.";
+            return TrackingStatus == Status.Delivered
+                ? $"Shipment {TrackingCode} has been {GetStatusText(TrackingStatus)}."
+                : $"Shipment {TrackingCode} is {GetStatusText(TrackingStatus)}.";
         }
         #endregion
     }

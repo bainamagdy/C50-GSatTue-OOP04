@@ -20,6 +20,7 @@ namespace C50_GSatTue_OOP01
         private string description;
         private decimal weight;
         private decimal deliveryFee;
+        public Status TrackingStatus { get; }
 
         public DeliveryAddress Destination { get; private set; }
 
@@ -120,14 +121,14 @@ namespace C50_GSatTue_OOP01
      • The second constructor receives trackingCode, description, weight, deliveryFee, and destination.
      • Each constructor must initialize the object with valid data.*/
 
-    public Shipment(string trakingCode): this(trakingCode, "Unknown", 1, 50m, "Unknown", "Unknown", 0)
+    public Shipment(string trakingCode): this(trakingCode, "Unknown", 1, 50m, "Unknown", "Unknown", 0, Status.Ready)
         {
          
 
         }
 
         public Shipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
-            string city, string street, int buildingNumber)
+            string city, string street, int buildingNumber, Status status)
         {
             if (string.IsNullOrEmpty(trakingCode) || string.IsNullOrEmpty(description)) throw new ArgumentException();
             if (weight <= 0 || deliveryFee <= 0) throw new ArgumentOutOfRangeException();
@@ -137,6 +138,7 @@ namespace C50_GSatTue_OOP01
             DeliveryFee = deliveryFee;
             // The shipment owns its delivery address, so it creates it itself.
             Destination = new DeliveryAddress(city, street, buildingNumber);
+            TrackingStatus = status;
 
         }
 

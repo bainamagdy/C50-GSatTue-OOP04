@@ -10,8 +10,8 @@ namespace C50_GSatTue_OOP03
     public class PriorityInternationalShipment :InternationalShipment, ITrackable, IInsurable
     {
         public PriorityInternationalShipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
-            string city, string street, int buildingNumber, decimal customsFee, string destinationCountry) 
-            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber, customsFee, destinationCountry)
+            string city, string street, int buildingNumber, decimal customsFee, string destinationCountry, Status status) 
+            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber, customsFee, destinationCountry, status)
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;

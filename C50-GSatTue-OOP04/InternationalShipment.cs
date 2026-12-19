@@ -11,8 +11,8 @@ namespace C50_GSatTue_OOP02
         //2 Constructor Chaining
         // Every derived class calls the base Shipment constructor with base(...) instead of repeating its initialization code.
         public InternationalShipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
-            string city, string street, int buildingNumber, decimal customsFee, string destinationCountry)
-            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber)
+            string city, string street, int buildingNumber, decimal customsFee, string destinationCountry, Status status)
+            : base(trakingCode, description, weight, deliveryFee, city, street, buildingNumber, status)
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
@@ -64,10 +64,10 @@ namespace C50_GSatTue_OOP02
 
         public override void PrintShipment()
         {
-            PrintBasicShipmentDetails();
-            Console.WriteLine($"Shipment Type: International" +
-                $"\nDestination Country: {DestinationCountry}" +
-                $"\nCustoms Fee: {CustomsFee}");
+            Console.WriteLine("International Shipment");
+            Console.WriteLine($"Tracking Code : {TrackingCode}");
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
+            Console.WriteLine($"Estimated Cost : {EstimatedCost} EGP");
         }
         #endregion
         #region PART02,Q09
@@ -80,7 +80,9 @@ namespace C50_GSatTue_OOP02
 
         public string GetTrackingStatus()
         {
-            return $"Shipment {TrackingCode} has been {GetStatusText(Status.Delivered)}.";
+            return TrackingStatus == Status.Delivered
+                ? $"Shipment {TrackingCode} has been {GetStatusText(TrackingStatus)}."
+                : $"Shipment {TrackingCode} is {GetStatusText(TrackingStatus)}.";
         }
 
         public decimal CalculateInsurance()
