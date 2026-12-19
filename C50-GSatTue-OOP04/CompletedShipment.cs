@@ -1,4 +1,5 @@
 ﻿using C50_GSatTue_OOP01;
+using C50_GSatTue_OOP04;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,7 +10,7 @@ namespace C50_GSatTue_OOP03
     //    8 Sealed Class
     //Create CompletedShipment, inheriting from Shipment, and mark the class sealed.
 
-    public sealed class CompletedShipment : Shipment
+    public sealed class CompletedShipment : Shipment, ITrackable
     {
         public CompletedShipment(string trakingCode, string description, decimal weight, decimal deliveryFee,
             string city, string street, int buildingNumber)
@@ -24,6 +25,11 @@ namespace C50_GSatTue_OOP03
         }
 
         public override decimal EstimatedCost => DeliveryFee + (Weight * 5);
+
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been {GetStatusText(Status.Delivered)}.";
+        }
     }
     #endregion
 }

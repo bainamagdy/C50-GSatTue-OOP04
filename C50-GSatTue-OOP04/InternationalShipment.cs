@@ -1,11 +1,12 @@
 ﻿using C50_GSatTue_OOP01;
+using C50_GSatTue_OOP04;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace C50_GSatTue_OOP02
 {
-    public class InternationalShipment :Shipment
+    public class InternationalShipment : Shipment,ITrackable, IInsurable
     {
         //2 Constructor Chaining
         // Every derived class calls the base Shipment constructor with base(...) instead of repeating its initialization code.
@@ -75,6 +76,16 @@ namespace C50_GSatTue_OOP02
         public virtual void  GenerateCustomsReport()
         {
 
+        }
+
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been {GetStatusText(Status.Delivered)}.";
+        }
+
+        public decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
         }
         #endregion
     }

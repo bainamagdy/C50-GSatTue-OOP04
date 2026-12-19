@@ -1,4 +1,5 @@
-﻿using System;
+﻿using C50_GSatTue_OOP04;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
@@ -196,6 +197,17 @@ namespace C50_GSatTue_OOP01
                 weight = newWeight + extraPackageWeight;
         }
 
+
+
         #endregion
+
+
+        protected string GetStatusText(Status status) => status switch
+        {
+            Status.Ready => "Ready",
+            Status.OutForDelivery => "Out for Delivery",
+            Status.Delivered => "Delivered",
+            _ => throw new ArgumentOutOfRangeException(nameof(status))
+        };
     }
 }
