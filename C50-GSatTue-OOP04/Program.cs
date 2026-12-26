@@ -122,4 +122,43 @@ Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 
 
 
+#region OOP05,PART01,Q01
 
+// a) What happens when you assign one object variable to another object variable?
+// The reference of the first object is copied to the second variable.
+// Both variables refer to the same object in the Heap.
+
+// b) Does assigning one object to another create a new object? Explain.
+// No, it doesn't, because objects are reference types.
+// It copies the reference, not the object itself.
+// Both variables refer to the same object in the Heap.
+
+// c) What is the difference between copying an object and copying its reference?
+// Copying an object creates a new object in a different memory location in the Heap,
+// with the same data as the original object.
+// Copying the reference means both variables refer to the same object in the Heap,
+// so changes made through one variable will affect the same object seen by the other variable.
+#endregion
+
+#region OOP05,PART01,Q02
+// a) What is a Shallow Copy?
+// Shallow Copy creates a new object in a different memory location in the Heap,
+// but copies the reference-type members as references only.
+
+// b) What is a Deep Copy?
+// Deep Copy creates a new object in a different memory location in the Heap,
+// and also creates separate copies of its reference-type members.
+
+// c) What happens to reference-type members when a Shallow Copy is created?
+// Their references are copied, so both objects refer to the same nested objects in the Heap.
+
+// d) What happens to reference-type members when a Deep Copy is created?
+// New copies of the reference-type members are created in different memory locations in the Heap,
+// so each object has its own separate nested objects.
+
+// e) Give one situation where Deep Copy would be safer than Shallow Copy.
+// Deep Copy is safer when an object contains reference-type members,
+// and we need to modify the copied object without affecting the original object.
+// Because Deep Copy creates separate copies of nested objects,
+// while Shallow Copy copies only the references to them.
+#endregion
