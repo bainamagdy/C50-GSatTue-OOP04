@@ -206,3 +206,25 @@ Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 // No, it cannot directly access private members of the class it extends.
 // It can only access public members through the instance parameter.
 #endregion
+
+
+#region OOP05,PART01,Q05
+// a) What is a Partial Class?
+// A Partial Class allows us to split one class into multiple files.
+// All files represent the same class.
+
+// b) Why would a developer split one class into multiple files?
+// To organize the code, make it easier to maintain,
+// and allow multiple developers to work on different parts of the same class.
+
+// c) What is a Partial Method?
+// A Partial Method is a method declared in one part of a partial class
+// and optionally implemented in another part of the same partial class.
+
+// d) What happens if a declared partial method has no implementation?
+// the compiler removes its declaration and all calls to it.
+#endregion
+
+
+#region OOP05,PART01,Q06
+#endregion
