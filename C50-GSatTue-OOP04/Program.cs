@@ -162,3 +162,32 @@ Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 // Because Deep Copy creates separate copies of nested objects,
 // while Shallow Copy copies only the references to them.
 #endregion
+
+
+#region OOP05,PART01,Q03
+// a) What is a static field, and how is it different from an instance field?
+// A static field belongs to the class itself, not to a specific object.
+// It is shared by all instances of the class.
+// It is created only once and exists as long as the type is loaded.
+// An instance field belongs to each object, so every object has its own copy.
+
+// b) What is a static method? Can a static method directly access instance members?
+// A static method belongs to the class itself, not to a specific object.
+// We can call it using the class name without creating an object.
+// A static method cannot directly access instance members because
+// it does not belong to a specific object.
+
+// c) What is a static constructor, and when is it executed?
+// A static constructor is used to initialize static members.
+// It is executed automatically only once before the type is used for the first time.
+// It does not take parameters and cannot have an access modifier.
+
+// d) What is a static class? Can you create an object from a static class?
+// A static class is a class that contains only static members.
+// We cannot create an object from a static class.
+// We access its members directly using the class name.
+#endregion
+
+
+#region OOP05,PART01,Q04
+#endregion
