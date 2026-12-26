@@ -190,4 +190,19 @@ Console.WriteLine("Interface Polymorphism Demonstrated Successfully.");
 
 
 #region OOP05,PART01,Q04
+
+// a) What is an Extension Method?
+// An Extension Method allows us to add new methods to an existing type
+// without modifying its original source code.
+// It must be a static method inside a non-generic static class.
+
+// b) What keyword must be used in the first parameter of an extension method?
+// The "this" keyword must be used in the first parameter.
+
+// c) Where must an extension method be declared?
+// It must be declared inside  static class.
+
+// d) Can an extension method access private members of the class it extends?
+// No, it cannot directly access private members of the class it extends.
+// It can only access public members through the instance parameter.
 #endregion
